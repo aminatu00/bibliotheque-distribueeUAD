@@ -1,0 +1,246 @@
+
+        /* Variables de couleurs */
+        :root {
+            --uad-blue: #285381;
+            --uad-light-blue: #e6f0ff;
+            --uad-dark-blue: #003a75;
+            --white: #ffffff;
+            /* --light-gray: #f8f9fa; */
+            --text-color: #ffffff;
+        }
+        
+        /* Reset et styles généraux */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: url('/images/back.jpg') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 86, 179, 0.85) 0%, rgba(255, 255, 255, 0.689) 100%);
+            z-index: -1;
+        }
+        
+        /* En-tête */
+        header {
+            background-color:  linear-gradient(135deg, rgb(8, 50, 96) 0%, rgba(255, 255, 255, 0.39) 100%);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 60px;
+            width: 60px;
+            background: url('/images/logo.jpeg') no-repeat center center;
+            background-size: contain;
+            margin-right: 15px;
+            border-radius: 50%;
+        }
+        
+        .university-name {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: heavy;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--uad-blue);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--uad-dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-outline {
+            background-color: #ffffff;
+            border: 2px solid var(--uad-blue);
+            color: var(--uad-blue);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--uad-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Contenu principal */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .welcome-card {
+            /* background-color: rgba(255, 255, 255, 0.9); */
+            border-radius: 15px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            max-width: 700px;
+            width: 100%;
+            margin: 2rem 0;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .welcome-card h1 {
+            color: var(--uad-blue);
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .welcome-card p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-color);
+        }
+        
+        .university-badge {
+            display: inline-block;
+            background-color: var(--uad-light-blue);
+            color: var(--uad-dark-blue);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-top: 1rem;
+            border: 1px solid var(--uad-blue);
+        }
+        
+        /* Texte sur l'image */
+        .text-overlay {
+            position: absolute;
+            bottom: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--white);
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            z-index: 2;
+            width: 80%;
+            max-width: 800px;
+        }
+        
+        .text-overlay h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+        
+        .text-overlay p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Pied de page */
+        footer {
+            background-color: var(--uad-dark-blue);
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .copyright {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem;
+            }
+            
+            .logo-container {
+                margin-bottom: 1rem;
+            }
+            
+            .auth-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .welcome-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .welcome-card h1 {
+                font-size: 2rem;
+            }
+            
+            .text-overlay {
+                bottom: 100px;
+                width: 90%;
+            }
+            
+            .text-overlay h2 {
+                font-size: 1.8rem;
+            }
+            
+            .text-overlay p {
+                font-size: 1rem;
+            }
+        }
+       
+
+
+        /* ICI C'EST POUR LA PAGE DE CNECION DE L'ETUDIANT  */
+       

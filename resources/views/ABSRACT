@@ -1,0 +1,104 @@
+🎯 Objectif du projet
+
+Mutualiser les bibliothèques de deux universités (UAD & UGB) afin que :
+
+Un étudiant de UAD puisse emprunter des ouvrages à UGB, et vice versa.
+
+Chaque université gère ses propres données (étudiants, employés, ouvrages…).
+
+Un admin par université a un tableau de bord personnalisé.
+
+Les étudiants peuvent se connecter, consulter les livres et faire des emprunts.
+
+⚙️ Structure des bases de données
+
+Chaque université a sa propre base :
+
+UAD : etudiants, ouvrages, auteurs, employes, prets (connexion mysql)
+
+UGB : mêmes tables, dans une autre base (connexion mysql_ugb)
+
+🧍‍♂️ Gestion des admins
+
+Deux comptes admin créés en dur :
+
+adminuad / 12345678
+
+adminugb / 12345678
+
+Chaque admin a son tableau de bord avec accès CRUD uniquement à ses propres tables :
+
+Admin UAD → routes etudiants, ouvrages, prets, etc.
+
+Admin UGB → routes etudiantsugb, ouvragesugb, etc.
+
+Les vues dashboard-admin-uad et dashboard-admin-ugb ont des boutons vers leurs routes respectives.
+
+🎓 Gestion des étudiants
+🔐 Connexion étudiant
+
+Étudiants UAD : login → etudiant_uad sauvegardé dans la session
+
+Étudiants UGB : login → etudiant_ugb dans la session
+
+🧾 Espace étudiant
+
+Affiche nom, spécialité, etc.
+
+Permet de consulter tous les ouvrages (UAD + UGB)
+
+Les ouvrages affichent l’université d’origine (champ site ou universite)
+
+Un étudiant peut faire un emprunt même dans l’université partenaire
+
+📚 Fonctionnalités développées
+✅ Pour les admins :
+
+CRUD pour : Étudiants, Ouvrages, Employés, Prêts, Auteurs
+
+Afficher tous les étudiants de toutes les universités
+
+Voir les étudiants ayant fait des emprunts
+
+✅ Pour les étudiants :
+
+Connexion avec identifiant / mot de passe
+
+Voir tous les ouvrages disponibles (UAD + UGB)
+
+Faire un emprunt (si nbreEmprunts le permet)
+
+Voir ses propres emprunts
+
+❌ Problèmes rencontrés et corrigés :
+
+✅ Ajout identifiant / password dans la table etudiants non pris en compte → corrigé via une migration.
+
+✅ Vue layouts.app introuvable → corrigé en créant ou remplaçant par layouts.master.
+
+✅ Erreur Attempt to read property "idEtud" on null → session non définie → corrigé en ajoutant la session après login.
+
+✅ Emprunts inter-universitaires : affichage des ouvrages de toutes les bases mis en place.
+
+🧩 Ce qu’il reste à faire (si non encore fait) :
+
+Ajouter une vérification de limite d’emprunt (nbreEmprunts)
+
+Gérer le retour d’un livre (mise à jour stock et nbreEmprunts)
+
+Sécuriser les routes avec un middleware étudiant et un middleware admin
+
+Ajouter des pages de login séparées pour :
+
+Admin UAD
+
+Admin UGB
+
+Étudiant UAD
+
+Étudiant UGB
+
+Si tu veux, je peux t’envoyer ce résumé sous forme PDF propre ou te préparer un plan de rapport à remettre pour le projet. Tu veux ?
+
+Joindre
+Rechercher

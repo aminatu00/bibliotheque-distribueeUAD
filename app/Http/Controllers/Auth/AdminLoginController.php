@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class AdminLoginController extends Controller
+{
+    public function showLoginForm()
+    {
+        return view('auth.admin-login');
+    }
+
+    public function login(Request $request)
+    {
+        $request->validate([
+            'username' => 'required',
+            'password' => 'required',
+        ]);
+
+        if (Auth::guard('admin')->attempt([
+            'username' => $request->username,
+            'password' => $request->password
+        ])) {
+            $admin = Auth::guard('admin')->user();
+
+            // Redirection selon le rôle
+            if ($admin->role === 'ugb') {
+                return redirect()->route('adminugb.dashboard');
+            } elseif ($admin->role === 'uad') {
+                return redirect()->route('adminuad.dashboard');
+            }
+        }
+
+        return back()->withErrors(['username' => 'Identifiants incorrects']);
+    }
+}
